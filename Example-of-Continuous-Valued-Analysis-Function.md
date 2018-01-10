@@ -1,4 +1,4 @@
-GV can plot [functionals](https://en.wikipedia.org/wiki/Functional_(mathematics)) of DynaSim (DS) simulations, i.e. single scalar for each simulation. The built-in DS calculation functions return structures. To use these, they must be wrapped by a function that returns a scalar in a single cell.
+GV can plot [functionals](https://en.wikipedia.org/wiki/Functional_(mathematics)) of DynaSim (DS) simulations, i.e. a single scalar for each simulation. The built-in DS calculation functions return structures. To use these, they must be wrapped by a function that returns a scalar in a single cell.
 
 Here is an example wrapper function for using the results of `dsCalcFR` to plot firing rate in GV:
 
