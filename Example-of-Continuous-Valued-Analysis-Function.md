@@ -13,3 +13,5 @@ Save this in the matlab path, then add `gvfr` to the `dsSimulate` call:
 ```matlab
 dsSimulate(model, 'analysis_functions',{@gvfr});
 ```
+
+Load up GV, and use the select tab. The analysis functions, whether numerical or categorical, will be found under the *analysisFn* variable.
