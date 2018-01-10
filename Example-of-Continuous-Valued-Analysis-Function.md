@@ -1,9 +1,9 @@
 Here is an example wrapper function for using the results of `dsCalcFR` to plot firing rate in GV:
 
 ```matlab
-function outdata = gvfr(data, varargin)
-  outdata = dsCalcFR(data,'bin_size',1, 'bin_shift',1);
-  outdata = {outdata.soma_V_FR(1)};
+function resultCell = gvfr(data, varargin)
+  result = dsCalcFRmulti(data,'bin_size',1, 'bin_shift',1);
+  resultCell = {result.soma_V_FR_MUA};
 end
 ```
 
