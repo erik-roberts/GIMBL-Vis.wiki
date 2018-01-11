@@ -1,0 +1,1 @@
+To speed up plots (prevents slow copying of axes), add `'fig_handle,h` to the plot function input in the GUI.
