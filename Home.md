@@ -6,4 +6,4 @@ DynaSim Help:
 
 If you use GIMBL-Vis for your published research, please cite this poster abstract:
 
-Roberts EA, Kopell NJ. (2017) GIMBL-Vis: A GUI-Based Interactive Multidimensional Visualization Toolbox for Matlab. BMC Neuroscience 2017, 18(Suppl 1):P136.
+Roberts EA, Kopell NJ. (2017) GIMBL-Vis: A GUI-Based Interactive Multidimensional Visualization Toolbox for Matlab. *BMC Neuroscience 2017*, 18(Suppl 1):P136.
