@@ -4,6 +4,6 @@ DynaSim Help:
 * [Config File](https://github.com/erik-roberts/GIMBL-Vis/wiki/Configuration-for-DynaSim-Plots)
 * [Plotting Continuous-Valued Analysis Functions](https://github.com/erik-roberts/GIMBL-Vis/wiki/Example-of-Continuous-Valued-Analysis-Function)
 
-If you use GIMBL-Vis for your published research, please cite this poster abstract:
+If you use GIMBL-Vis for your published research, please cite this [poster](https://erik-roberts.github.io/GIMBL-Vis-Docs/poster.html) abstract:
 
 Roberts EA, Kopell NJ. (2017) GIMBL-Vis: A GUI-Based Interactive Multidimensional Visualization Toolbox for Matlab. *BMC Neuroscience 2017*, 18(Suppl 1):P136.
