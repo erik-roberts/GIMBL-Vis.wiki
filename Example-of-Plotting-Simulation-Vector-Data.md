@@ -1,4 +1,4 @@
-Use this function to import power data and save the 'gvArrayData.mat' file. Once that file is created, future calls to GV can use the standard commands (i.e., gvr, gvRun, gv.Run).
+Use this function to import power result data and save the 'gvArrayData.mat' file. Once that file is created, future calls to GV can use the standard commands (i.e., gvr, gvRun, gv.Run). Importantly, the power results should be moved to a separate folder. Be sure to edit this function under the edit section to write the power function called by DynaSim and the path to the separated power results directory.
 
 ```matlab
 function gvObj = gvImportDsPower
