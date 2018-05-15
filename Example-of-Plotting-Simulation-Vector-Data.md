@@ -1,6 +1,8 @@
+Use this function to import power data and save the 'gvArrayData.mat' file. Once that file is created, future calls to GV can use the standard commands (i.e., gvr, gvRun, gv.Run).
+
 ```matlab
-function gvObj = gvRunPower
-%% gvRunPower
+function gvObj = gvImportPower
+%% gvImportPower
 % Purpose: This function imports power data from a DynaSim simulation to a gv
 % hypercube, enabling each simulation point to hold the vector data of
 % frequencies, instead of just a scalar, for each simulation. Importantly, one
