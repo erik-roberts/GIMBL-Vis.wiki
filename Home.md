@@ -3,7 +3,7 @@ Welcome to the GIMBL-Vis wiki!
 DynaSim Help:
 * [Config File](https://github.com/erik-roberts/GIMBL-Vis/wiki/Configuration-for-DynaSim-Plots)
 * [Plotting Continuous-Valued Analysis Functions](https://github.com/erik-roberts/GIMBL-Vis/wiki/Example-of-Continuous-Valued-Analysis-Function)
-* [dsPlot Plugin](https://github.com/erik-roberts/GIMBL-Vis/wiki/DsPlot-Plugin)
+* [Ds Plot Plugin](https://github.com/erik-roberts/GIMBL-Vis/wiki/DsPlot-Plugin)
 
 If you use GIMBL-Vis for your published research, please cite this [poster](https://erik-roberts.github.io/GIMBL-Vis-Docs/poster.html) abstract:
 
