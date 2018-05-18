@@ -1,6 +1,13 @@
 See the gvDsPowerExample.m inside the GV examples folder.  The code is posted below as well:
 
 ```matlab
+%% gvDsPowerExample
+%
+% This is an example of plotting simulation vector data in GV, in this case
+% power data from DynaSim.
+%
+% Author: Erik Roberts, 2018
+
 %% params
 eqns='IB';
 vary={
