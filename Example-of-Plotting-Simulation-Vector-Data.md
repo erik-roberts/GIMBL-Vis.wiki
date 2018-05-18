@@ -1,4 +1,4 @@
-See the gvDsPowerExample.m inside the GV examples folder.
+See the gvDsPowerExample.m inside the GV examples folder.  The code is posted below as well:
 
 ```matlab
 %% params
