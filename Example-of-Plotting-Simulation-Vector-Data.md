@@ -1,3 +1,38 @@
+See the gvDsPowerExample.m inside the GV examples folder.
+
+```matlab
+%% params
+eqns='IB';
+vary={
+  'IB','Iapp',1:2;
+  'IB','gNa',1:2;
+  };
+
+study_dir = fullfile(pwd, 'gvDsPowerExample');
+
+%% simulate
+dsSimulate(eqns, 'time_limits',[0 250], 'vary',vary, 'study_dir',study_dir, 'analysis_functions',{@gvCalcPower});
+
+%% move to power_results
+resultsDir = fullfile(study_dir, 'results');
+
+powerResultsDir = fullfile(study_dir, 'power_results');
+mkdir(powerResultsDir);
+
+powerResultFiles = lscell(fullfile(resultsDir, '*_gvCalcPower.mat'));
+
+for thisFile = powerResultFiles(:)'
+  src = fullfile(resultsDir, thisFile{1});
+  dest = fullfile(powerResultsDir, thisFile{1});
+  
+  movefile(src, dest);
+end
+
+%% run ds
+cd(study_dir);
+gvImportDsPower();
+```
+
 Use this function to import power result data and save the 'gvArrayData.mat' file. Once that file is created, future calls to GV can use the standard commands (i.e., gvr, gvRun, gv.Run). Importantly, the power results should be moved to a separate folder. Be sure to edit this function under the edit section to write the power function called by DynaSim and the path to the separated power results directory.
 
 ```matlab
@@ -18,18 +53,35 @@ function gvObj = gvImportDsPower
 % Author: Erik Roberts, 2018
 
 %% ---- Edit ----
-powerFnName = 'gvCalcPower'; % the function used to calculate the power
+powerFnName = @gvCalcPower; % the function used to calculate the power
 powerResultsPath = fullfile(pwd, 'power_results'); % the path to the directory storing the power results
+maxFreq = 100; % hz
 %% --------------
 
 % make gv object
 gvObj = gv();
 
 % import ds data
-gvObj.importDsData('saveBool', 0);
+gvObj.importDsData(pwd, 'saveBool', 0);
 
 % grab the axis metadata which would be discarded
 axismeta = gvObj.model.data.dsData.axis(1).axismeta;
+
+%% power data
+% import ds power data separately
+powerResults = dsImportResults(powerResultsPath, 'import_scope','custom', 'func',powerFnName, 'as_cell',1);
+
+% trim to maxFreq
+powerResults = cellfun(@trim2maxFreq, powerResults, 'uni',0);
+
+nFreqs = length(powerResults{1});
+freqs = powerResults{1}(:,2);
+
+% remove freqs
+powerResults = cellfun(@removeFreqCol, powerResults, 'uni',0);
+
+% take log power
+powerResults = cellfun(@log, powerResults, 'uni',0);
 
 %% power freq axis
 % Add freq axis to original ds data in gv hypercube. All the scalar simulation
@@ -41,14 +93,7 @@ gvObj.model.data.dsData.axis(end+1) = gvArrayAxis;
 
 % add axis info
 gvObj.model.data.dsData.axis(end).name = 'freq';
-gvObj.model.data.dsData.axis(end).values = 1;
-
-%% power data
-% import ds power data separately
-powerResults = dsImportResults(powerResultsPath, 'import_scope','custom', 'func',powerFnName, 'as_cell',1);
-
-nFreqs = length(powerResults{1});
-freqs = 1:nFreqs;
+gvObj.model.data.dsData.axis(end).values = freqs(1);
 
 %% sim IDS
 analysisFnAxInd = contains(gvObj.model.data.dsData.axisNames, 'analysisFn');
@@ -91,7 +136,7 @@ tempObj = tempObj.importData(data, axis_vals, axis_names);
 gvObj.model.data.dsData.merge(tempObj);
 
 %% add axis metadata
-% this was droppedin merge
+% this was dropped in merge
 
 axismeta.dataType{end+1} = 'numeric';
 gvObj.model.data.dsData.axis(1).axismeta = axismeta;
@@ -104,5 +149,60 @@ save(filePath, 'dynasimData') % save gvArray obj
 %% run
 gvObj.run();
 
+%% Nested Fn
+  function cellOut = removeFreqCol(cellIn)
+    % just take first sxx col, discarding second freq col
+    cellOut = cellIn(:,1);
+  end
+
+  function cellOut = trim2maxFreq(cellIn)
+    % remove freqs above maxFreq
+    selectedFreqs = cellIn(:,2) <= maxFreq;
+    
+    cellOut = cellIn(selectedFreqs,:);
+  end
+
 end
+```
+
+```matlab
+function cellOut = gvCalcPower(data,varargin)
+%% gvCalcPower
+%  Purpose: This wrapper function for dsCalcPower is used as a DynaSim analysis
+%           function for calculating the power spectrum vector of a
+%           simulation. It should be used in tandem with gvImportDsPower.
+%
+%  Inputs:
+%   unit_type: power calculated for 'SUA' or 'MUA' (default).
+%
+% See also: dsCalcPower, gvImportDsPower
+
+%% Check inputs
+options=dsCheckOptions(varargin,{...
+  'variable',[],[],...
+  'output_suffix','',[],...
+  'unit_type', 'MUA', {'SUA', 'MUA'},...
+  },false);
+
+% select variable
+var = dsSelectVariables(data(1),options.variable, varargin{:});
+var = var{1};
+
+% calculate the power
+data = dsCalcPower(data, varargin{:});
+
+% pull out power and freqs
+switch options.unit_type
+  case 'SUA'
+    sxx = data.([var '_Power_SUA' options.output_suffix]).Pxx;
+    freq = data.([var '_Power_SUA' options.output_suffix]).frequency;
+  case 'MUA'
+    sxx = data.([var '_Power_MUA' options.output_suffix]).Pxx;
+    freq = data.([var '_Power_MUA' options.output_suffix]).frequency;
+end
+
+% store power and freqs in a matrix
+cellOut = {[sxx(:), freq(:)]};
+
+end % gvCalcPower
 ```
