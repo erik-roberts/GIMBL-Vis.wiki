@@ -164,6 +164,7 @@ save(filePath, 'dynasimData') % save gvArray obj
 end
 ```
 
+This function is used as an analysis function in DynaSim.
 ```matlab
 function cellOut = gvCalcPower(data,varargin)
 %% gvCalcPower
