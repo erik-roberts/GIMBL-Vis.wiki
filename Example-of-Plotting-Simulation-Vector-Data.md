@@ -31,6 +31,7 @@ end
 %% run ds
 cd(study_dir);
 gvImportDsPower();
+gvRun();
 ```
 
 Use this function to import power result data and save the 'gvArrayData.mat' file. Once that file is created, future calls to GV can use the standard commands (i.e., gvr, gvRun, gv.Run). Importantly, the power results should be moved to a separate folder. Be sure to edit this function under the edit section to write the power function called by DynaSim and the path to the separated power results directory.
@@ -42,7 +43,8 @@ function gvObj = gvImportDsPower
 % hypercube, enabling each simulation point to hold the vector data of
 % frequencies, instead of just a scalar, for each simulation. Importantly, one
 % should keep the power data in a separate folder, so it is not imported with
-% the rest of the data initially.
+% the rest of the data initially. After creation of the gvArrayData.mat object,
+% one can run GV using the normal commands (i.e., gvr, gvRun, gv.Run).
 %
 % Implementation:
 %   1) Add a new axis to the gvArray hypercube for the vector data, in this case  
@@ -145,9 +147,6 @@ gvObj.model.data.dsData.axis(1).axismeta = axismeta;
 dynasimData = gvObj.model.data.dsData;
 filePath = fullfile(pwd, 'gvArrayData.mat');
 save(filePath, 'dynasimData') % save gvArray obj
-
-%% run
-gvObj.run();
 
 %% Nested Fn
   function cellOut = removeFreqCol(cellIn)
