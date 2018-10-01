@@ -1,7 +1,7 @@
 Welcome to the GIMBL-Vis wiki!
 
 DynaSim Help:
-* [Config File](https://github.com/erik-roberts/GIMBL-Vis/wiki/Configuration-for-DynaSim-Plots)
+* [Config File](https://github.com/erik-roberts/GIMBL-Vis/wiki/Config-File)
 * [Plotting Continuous-Valued Analysis Functions (e.g. Simulation Firing Rate)](https://github.com/erik-roberts/GIMBL-Vis/wiki/Example-of-Continuous-Valued-Analysis-Function)
 * [Plotting Simulation Vector Data (e.g. Simulation Power Spectrum)](https://github.com/erik-roberts/GIMBL-Vis/wiki/Example-of-Plotting-Simulation-Vector-Data)
 * [Ds Plot Plugin](https://github.com/erik-roberts/GIMBL-Vis/wiki/DsPlot-Plugin)
