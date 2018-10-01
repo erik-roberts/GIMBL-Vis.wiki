@@ -1,3 +1,4 @@
+## Configuration for DynaSim Plots
 Use these settings for `gvConfig.txt` when using DynaSim plots:
 ```
 defaultImagePath = "./*plots*/"
